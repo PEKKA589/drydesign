@@ -1,1 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P.E.K.K.A Prints | Custom print top wears</title>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@700&f[]=general-sans@400&f[]=outfit@300&f[]=dancing-script@700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#0b5d2a;--cherry:#c1062f;--sun:#ffd21f;--ground:#6c5b50;--cream:#fff6e6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ground);font-family:'General Sans',system-ui,sans-serif;overflow-x:hidden}
+.brand{position:absolute;top:clamp(14px,3vw,32px);left:clamp(14px,3vw,36px);z-index:2;font:700 clamp(1.3rem,3vw,2.2rem)/1 'Clash Display',system-ui,sans-serif;letter-spacing:.02em;color:var(--sun);text-shadow:0 2px 10px #0a2a5099}
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:80px 20px 40px;background:url(sky.png) center top/cover}
+h1{font:700 clamp(3rem,9vw,8rem)/1.05 'Dancing Script',cursive;color:var(--green);text-shadow:0 0 18px #fff9}
+.imagine{margin-top:18px;font-size:clamp(1.25rem,3vw,2.2rem);line-height:1.4;letter-spacing:.06em;color:var(--cherry);text-shadow:0 0 12px #fff}
+.wear{font-size:clamp(1.5rem,4vw,3rem);line-height:1.2;letter-spacing:-.01em;color:#10253f;padding:clamp(24px,5vw,56px) clamp(16px,5vw,64px);background:#a3bcd6}
+.scene{position:relative;aspect-ratio:4/3;width:100%;max-width:1500px;margin:auto;overflow:hidden}
+.scene>.bg{width:100%;display:block}
+.g{position:absolute;border:0;background:none;cursor:pointer;transform-origin:50% 8%;touch-action:pan-y}
+.g img{width:100%;height:100%;display:block;pointer-events:none}
+.g:focus-visible{outline:3px solid var(--sun)}
+.hint{text-align:center;color:var(--cream);padding:14px;font-size:1rem}
+footer{font:300 clamp(1rem,2vw,1.25rem)/1.9 'Outfit',system-ui,sans-serif;letter-spacing:.03em;color:var(--cream);text-align:center;padding:32px 16px 48px}
+footer a{color:inherit;display:inline-block;margin:0 14px}
+dialog{margin:auto;width:min(960px,96vw);max-height:94vh;border:0;border-radius:18px;padding:20px;background:#eef3f8;color:#10253f}
+dialog::backdrop{background:#0b1a2ccc}
+.pop[open]{animation:pop .4s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.5);opacity:0}}
+.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:center}
+.stage{height:min(62vh,520px);perspective:1100px;display:flex;justify-content:center;align-items:center;touch-action:none;cursor:grab}
+.spin{position:relative;transform-style:preserve-3d}
+canvas{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#back{transform:rotateY(180deg)}
+h2{font-size:1.7rem;line-height:1.2}
+.sw{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.sw button{width:40px;height:40px;border-radius:50%;border:2px solid #10253f55;cursor:pointer}
+.sw button[aria-pressed=true]{outline:3px solid #10253f;outline-offset:2px}
+.act{font:inherit;padding:12px 18px;border-radius:8px;border:2px solid var(--green);background:var(--green);color:#fff;cursor:pointer;margin:4px 6px 4px 0}
+.act.alt{background:none;color:var(--green)}
+label.r{display:block;margin:10px 0}label.r input{width:100%}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.stage{height:46vh}.scene{aspect-ratio:auto}}
+</style>
+</head>
+<body>
+<header class="brand">P.E.K.K.A Prints</header>
+<section class="hero"><h1>Custom print top wears</h1><p class="imagine">Imagine what you wear</p></section>
+<h2 class="wear" style="font-weight:400">Let's go n wear your design</h2>
+<div class="scene" id="scene"><img class="bg" src="wall.png" alt="Terrace wall with a clothes line"></div>
+<p class="hint">Swipe across the clothes to stir the wind. Tap one to print on it.</p>
+<footer>Order your print<br><a href="tel:+919353994559">9353994559</a><a href="mailto:yashwanth.v.d589@gmail.com">yashwanth.v.d589@gmail.com</a></footer>
+<dialog class="pop" id="pop" aria-labelledby="name">
+<div class="grid">
+<div class="stage" id="stage"><div class="spin" id="spin"><canvas id="front"></canvas><canvas id="back"></canvas></div></div>
+<div>
+<h2 id="name"></h2><p>Drag the product sideways to rotate it.</p>
+<div class="sw" id="sw"></div>
+<button class="act" id="add">Add your design</button><button class="act alt" id="rm">Remove design</button>
+<input type="file" id="file" accept="image/*" hidden>
+<label class="r">Design size<input type="range" id="size" min="15" max="70" value="38"></label>
+<label class="r">Move up or down<input type="range" id="pos" min="25" max="75" value="42"></label>
+<button class="act alt" id="close">Close</button>
+</div></div>
+</dialog>
+<script>
+const G=[{"x": 0.10590277777777778, "y": 0.30092592592592593, "w": 0.20399305555555555, "h": 0.37037037037037035, "s": "swing1.png", "f": "front1.png", "b": "back1.png"}, {"x": 0.296875, "y": 0.33449074074074076, "w": 0.2152777777777778, "h": 0.375, "s": "swing2.png", "f": "front2.png", "b": "back2.png"}, {"x": 0.5008680555555556, "y": 0.34953703703703703, "w": 0.203125, "h": 0.34953703703703703, "s": "swing3.png", "f": "front3.png", "b": "back3.png"}, {"x": 0.6901041666666666, "y": 0.30092592592592593, "w": 0.1935763888888889, "h": 0.35532407407407407, "s": "swing4.png", "f": "front4.png", "b": "back4.png"}],$=id=>document.getElementById(id),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const names=['Monsoon','Gulmohar','Charminar','Nimbus','Tamarind','Peacock','Saffron','Banyan','Kite','Marigold'],kinds=['sweatshirt','hoodie','tee','tee'];
+const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const items=G.map((g,i)=>{const el=document.createElement('button');el.className='g';el.setAttribute('aria-label','Customise '+kinds[i]);
+Object.assign(el.style,{left:g.x*100+'%',top:g.y*100+'%',width:g.w*100+'%',height:g.h*100+'%'});
+el.innerHTML=`<img src="${g.s}" alt="">`;$('scene').append(el);el.onclick=()=>open(i);return{el,a:0,v:0}});
+let lx=null;
+$('scene').addEventListener('pointermove',e=>{const dx=lx===null?0:e.clientX-lx;lx=e.clientX;
+items.forEach(o=>{const r=o.el.getBoundingClientRect();if(e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom)o.v=cl(o.v-dx*.12,-3.5,3.5)})});
+['pointerleave','pointerup','pointercancel'].forEach(t=>$('scene').addEventListener(t,()=>lx=null));
+(function sway(t){items.forEach((o,i)=>{const breeze=still?0:Math.sin(t/900+i*1.3)*.012;
+o.v+=breeze-o.a*.025;o.v*=.975;o.a=cl(o.a+o.v,-22,22);
+o.el.style.transform=`skewX(${o.a}deg) rotate(${o.a*.08}deg)`});requestAnimationFrame(sway)})(0);
 
+let cur,design=null,color=null,angle=0,auto=0;
+const load=s=>new Promise(r=>{const m=new Image();m.onload=()=>r(m);m.src=s});
+async function open(i){cur={i,f:await load(G[i].f),b:await load(G[i].b)};design=null;color=null;$('file').value='';
+$('name').textContent=names[Math.random()*names.length|0]+' '+kinds[i];
+$('sw').innerHTML='';const h0=Math.random()*360;
+[null,...[0,1,2,3,4].map(n=>hsl((h0+n*72)%360,.6,.3+Math.random()*.35))].forEach(c=>{const b=document.createElement('button');
+b.style.background=c?`rgb(${c})`:`url(${G[i].f}) center/250%`;b.setAttribute('aria-label',c?'Colour '+c.join(', '):'Original colour');b.setAttribute('aria-pressed',!c);
+b.onclick=()=>{color=c;[...$('sw').children].forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};$('sw').append(b)});
+$('pop').showModal();fit();draw();spinOnce()}
+function hsl(h,s,l){return[0,8,4].map(n=>{const k=(n+h/30)%12;return Math.round(255*(l-s*Math.min(l,1-l)*Math.max(-1,Math.min(k-3,9-k,1))))})}
+function fit(){const s=$('stage'),r=cur.f.width/cur.f.height,h=Math.min(s.clientHeight,s.clientWidth/r);$('spin').style.height=h+'px';$('spin').style.width=h*r+'px'}
+function paint(cv,img,withDesign){const w=cv.width=img.width*3,h=cv.height=img.height*3,x=cv.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(img,0,0,w,h);
+if(color){const d=x.getImageData(0,0,w,h),p=d.data;let sum=0,n=0;const L=j=>p[j]*.3+p[j+1]*.59+p[j+2]*.11;
+for(let j=0;j<p.length;j+=4)if(p[j+3]>200){sum+=L(j);n++}const avg=sum/n;
+for(let j=0;j<p.length;j+=4){const f=L(j)/avg;p[j]=color[0]*f;p[j+1]=color[1]*f;p[j+2]=color[2]*f}x.putImageData(d,0,0)}
+if(withDesign&&design){let dw=w*$('size').value/100,dh=dw*design.height/design.width;if(dh>h*.5){dw*=h*.5/dh;dh=h*.5}
+x.globalCompositeOperation='source-atop';x.globalAlpha=.94;x.drawImage(design,(w-dw)/2,h*$('pos').value/100-dh/2,dw,dh)}}
+function draw(){paint($('front'),cur.f,true);paint($('back'),cur.b,false)}
+const turn=a=>{angle=a;$('spin').style.transform=`rotateY(${a}deg)`};
+function spinOnce(){cancelAnimationFrame(auto);turn(0);if(still)return;let s;const step=t=>{s??=t;const p=Math.min((t-s)/2200,1);turn(360*(1-Math.cos(Math.PI*p))/2);if(p<1)auto=requestAnimationFrame(step)};auto=requestAnimationFrame(step)}
+let drag=null;const st=$('stage');
+st.onpointerdown=e=>{cancelAnimationFrame(auto);drag=e.clientX;st.setPointerCapture(e.pointerId)};
+st.onpointermove=e=>{if(drag!==null){turn(angle+(e.clientX-drag)*.7);drag=e.clientX}};
+st.onpointerup=st.onpointercancel=()=>drag=null;
+$('add').onclick=()=>$('file').click();
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),m=new Image();
+m.onload=()=>{design=m;cancelAnimationFrame(auto);turn(0);draw();URL.revokeObjectURL(u)};m.onerror=()=>alert('That file could not be opened. Pick a JPG or PNG.');m.src=u};
+$('rm').onclick=()=>{design=null;$('file').value='';draw()};
+$('size').oninput=$('pos').oninput=draw;$('close').onclick=()=>$('pop').close();
+addEventListener('resize',()=>{if($('pop').open)fit()});
+</script>
+</body>
+</html>
